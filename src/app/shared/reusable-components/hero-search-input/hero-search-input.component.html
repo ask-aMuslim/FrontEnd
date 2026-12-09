@@ -12,22 +12,22 @@
     class="hero-search-input__icon"
   />
 
-  <div
-    #editableField
+  <input
+    type="text"
+    enterkeyhint="search"
     class="hero-search-input__field"
     [id]="inputId()"
-    [attr.data-name]="name()"
-    [attr.data-placeholder]="placeholder()"
-    [attr.contenteditable]="disabled() ? 'false' : 'true'"
-    role="textbox"
-    spellcheck="false"
-    [attr.tabindex]="disabled() ? -1 : 0"
+    [name]="name()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
     [attr.aria-label]="ariaLabel()"
-    [attr.aria-disabled]="disabled()"
-    [attr.data-empty]="value().trim().length === 0 ? 'true' : 'false'"
+    spellcheck="false"
+    autocomplete="off"
+    autocapitalize="sentences"
     (focus)="onFocus()"
     (blur)="onBlur()"
-    (input)="onEditableInput($event)"
-    (keydown)="onEditableKeydown($event)"
-  ></div>
+    (input)="onInput($event)"
+    (keydown)="onKeydown($event)"
+  />
 </div>

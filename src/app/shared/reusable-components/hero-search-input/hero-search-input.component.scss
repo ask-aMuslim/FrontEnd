@@ -69,13 +69,19 @@
   }
 }
 
-// ── Editable text field ────────────────────────────────────────────────────
+// ── Input field ────────────────────────────────────────────────────────────
 .hero-search-input__field {
   flex: 1;
   min-width: 0;
+  width: 100%;
   min-height: 25.6px;
+  padding: 0;
+  margin: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
   font-family: "Poppins", sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -83,24 +89,13 @@
   color: var(--color-text-body);
   outline: none;
   box-shadow: none;
-  white-space: nowrap;
-  overflow: hidden;
-  // text-overflow: ellipsis; -- removed as per user request
   text-align: start;
   caret-color: var(--color-button-primary-normal);
   transition: color 0.2s ease;
 
-  &::first-letter {
-    text-transform: uppercase;
-  }
-
-  // Placeholder via ::before on the contenteditable div
-  &:empty::before {
-    content: attr(data-placeholder);
+  &::placeholder {
     color: var(--color-text-placeholder);
-    pointer-events: none;
-    display: block;
-    text-align: left;
+    opacity: 1;
   }
 
   &:focus,
@@ -109,7 +104,7 @@
     box-shadow: none;
   }
 
-  &[aria-disabled="true"] {
+  &:disabled {
     cursor: not-allowed;
     pointer-events: none;
   }
