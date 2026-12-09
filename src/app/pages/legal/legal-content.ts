@@ -10,7 +10,7 @@ export interface LegalDocument {
   sections: LegalSection[];
 }
 
-export const SUPPORT_EMAIL = 'support@askamuslim.org';
+export const SUPPORT_EMAIL = 'info@askamuslim.com';
 // TODO: replace with the organization's registered physical address.
 export const REGISTERED_ADDRESS = '[Registered physical address of Ask A Muslim Inc]';
 export const LAST_UPDATED = 'November 11, 2026';
