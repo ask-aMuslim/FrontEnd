@@ -1,14 +1,10 @@
 import {
-    AfterViewInit,
     ChangeDetectionStrategy,
     Component,
     computed,
-    effect,
-    ElementRef,
     input,
     output,
     signal,
-    ViewChild,
 } from '@angular/core';
 
 
@@ -22,9 +18,7 @@ type HeroSearchVisualState = 'default' | 'hovering' | 'writing' | 'finished';
     styleUrls: ['./hero-search-input.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeroSearchInputComponent implements AfterViewInit {
-    @ViewChild('editableField') private readonly editableField?: ElementRef<HTMLDivElement>;
-
+export class HeroSearchInputComponent {
     readonly inputId = input<string>('hero-search');
     readonly name = input<string>('q');
     readonly value = input<string>('');
@@ -37,17 +31,6 @@ export class HeroSearchInputComponent implements AfterViewInit {
 
     private readonly hovered = signal(false);
     private readonly focused = signal(false);
-
-    private readonly syncFieldEffect = effect(() => {
-        const nextValue = this.value();
-        const isFocused = this.focused();
-
-        if (isFocused) {
-            return;
-        }
-
-        this.syncEditableValue(nextValue);
-    });
 
     readonly visualState = computed<HeroSearchVisualState>(() => {
         if (this.focused()) {
@@ -87,16 +70,14 @@ export class HeroSearchInputComponent implements AfterViewInit {
 
     onBlur(): void {
         this.focused.set(false);
-        this.syncEditableValue(this.value());
     }
 
-    onEditableInput(event: Event): void {
-        const target = event.target as HTMLDivElement | null;
-        const nextValue = (target?.textContent ?? '').replaceAll('\u00a0', ' ').replaceAll('\n', ' ');
-        this.valueChange.emit(nextValue);
+    onInput(event: Event): void {
+        const target = event.target as HTMLInputElement | null;
+        this.valueChange.emit(target?.value ?? '');
     }
 
-    onEditableKeydown(event: KeyboardEvent): void {
+    onKeydown(event: KeyboardEvent): void {
         if (event.key !== 'Enter') {
             return;
         }
@@ -107,20 +88,5 @@ export class HeroSearchInputComponent implements AfterViewInit {
 
         event.preventDefault();
         this.submitted.emit();
-    }
-
-    ngAfterViewInit(): void {
-        this.syncEditableValue(this.value());
-    }
-
-    private syncEditableValue(nextValue: string): void {
-        const field = this.editableField?.nativeElement;
-        if (!field) {
-            return;
-        }
-
-        if ((field.textContent ?? '') !== nextValue) {
-            field.textContent = nextValue;
-        }
     }
 }
